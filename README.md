@@ -15,6 +15,68 @@ Every photo from a phone carries hidden metadata: GPS coordinates of where it wa
 
 ScrubSeeker is an independent upgrade inspired by the public concept of **[Draklyfg/photo-scrub](https://github.com/Draklyfg/photo-scrub)** (MIT License) — a byte-preserving EXIF/GPS scrubber with verification. ScrubSeeker keeps the "scrub without re-encoding, then prove it" idea, rewrites it from scratch in dependency-free Python, and adds numbered rules with severities, PNG eXIf/text handling, GPS/serial reporting safeguards and CI-friendly exit codes. **No upstream code is copied** — every parser, rule and report line here is original.
 
+## Quick start (step by step)
+
+You need: Python 3.10 or newer. Nothing else — no `pip install`, no API key, fully offline.
+
+**Step 1 — Download the tool**
+
+```bash
+git clone https://github.com/CyberBoy50/ScrubSeeker.git
+cd ScrubSeeker
+```
+
+**Step 2 — Check it runs**
+
+```bash
+python3 -m scrubseeker --version
+```
+
+You should see:
+
+```
+ScrubSeeker 1.0.0
+```
+
+**Step 3 — Inspect the included example photo**
+
+```bash
+python3 -m scrubseeker inspect examples/demo.jpg
+```
+
+You should see (first lines):
+
+```
+ScrubSeeker v1.0.0 — photo metadata inspect report
+
+Summary
+Files processed: 1 · clean: 0 · with metadata: 1 · errors: 0
+
+examples/demo.jpg (JPEG) — 13 finding(s)
+  [SS-001] GPS location data present — severity: critical
+```
+
+(If `examples/demo.jpg` is missing, regenerate it first: `python3 examples/make_demo_photo.py`.)
+
+**Step 4 — Scrub it and verify the copy is clean**
+
+```bash
+python3 -m scrubseeker scrub examples/demo.jpg --out-dir scrubbed
+python3 -m scrubseeker verify scrubbed/demo.scrubbed.jpg
+```
+
+The verify report should say `clean: 1 · with metadata: 0`.
+
+**Step 5 — Scrub your own photo**
+
+```bash
+python3 -m scrubseeker scrub my-photo.jpg
+```
+
+This writes `my-photo.scrubbed.jpg` next to the original — the original is never changed unless you pass `--in-place`.
+
+Full command list: see [Usage](#usage) below. All rules: `python3 -m scrubseeker rules`.
+
 ## Install
 
 ScrubSeeker needs only Python 3.10 or newer:
