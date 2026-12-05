@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+*.scrubbed.*
+report.json
+
+# generated demo photos (run examples/make_demo_photo.py)
+examples/demo.jpg
+examples/demo.png
+examples/*.scrubbed.*

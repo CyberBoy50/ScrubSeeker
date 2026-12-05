@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scrubseeker"
+version = "1.0.0"
+description = "Byte-preserving JPEG/PNG photo metadata scrubber (EXIF/GPS/camera data) with self-verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "CyberBoy50" }]
+keywords = ["exif", "gps", "privacy", "metadata", "jpeg", "png", "security"]
+dependencies = []
+
+[project.scripts]
+scrubseeker = "scrubseeker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scrubseeker*"]
